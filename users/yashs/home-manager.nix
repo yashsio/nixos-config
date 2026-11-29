@@ -17,7 +17,8 @@
     ./modules/gtk.nix
     ./modules/jujutsu.nix
     ./modules/librewolf.nix
-    #./modules/neovim.nix
+    ./modules/neovim.nix
+    ./modules/nnn.nix
     ./modules/qt.nix
     ./modules/river.nix
     ./modules/starship.nix
@@ -25,11 +26,13 @@
     ./modules/xdg.nix
   ] ++ lib.optionals (currentSystemName == "tuf-laptop-amd") [
     ./modules/keepassxc.nix
-    #./modules/kitty.nix
+    ./modules/kitty.nix
     ./modules/libreoffice.nix
     ./modules/mako.nix
     ./modules/mpv.nix
+    ./modules/noctalia.nix
     ./modules/obs-studio.nix
+    ./modules/obsidian.nix
     ./modules/swaylock.nix
     ./modules/wlsunset.nix
     ./modules/zathura.nix
@@ -42,11 +45,12 @@
 
   # Packages
   home.packages = with pkgs; [
-    nur.repos.yashsio.krypton-cli
+    nur.repos.yashsio.keres-cli
     nur.repos.yashsio.aether
 
     zip
     unzip
+    libarchive
 
     rustc
     cargo
@@ -64,6 +68,7 @@
     ripgrep
     fd
     fzf
+    bat
     jq
 
     python3
@@ -72,12 +77,12 @@
     wl-clipboard
     qt6.qtwayland
     curl
-    neovim
     swaybg
+    waybar
+    wttrbar
   ] ++ (lib.optionals (currentSystemName == "vm-x64-kvm") [
     opencode
   ]) ++ (lib.optionals (currentSystemName == "tuf-laptop-amd") [
-    brave-origin
     gimp
     podman-compose
     cmatrix
@@ -100,18 +105,16 @@
     LANG = "en_US.UTF-8";
     LC_CTYPE = "en_US.UTF-8";
     LC_ALL = "en_US.UTF-8";
-    EDITOR = "nvim"; 
+    EDITOR = "nvim";
+    NNN_COLORS = "#cbadd18f";
+    NNN_FCOLORS = "cbd18fad00d38f66cbadbacb";
+    NNN_FIFO = "/tmp/nnn.fifo";
   };
 
   home.file.".local/bin/" = {
     source = ./scripts;
     recursive = true;
   }; 
-
-  home.file.".config/kdeglobals".text = ''
-    [Icons]
-    Theme=Gruvbox-Plus-Dark
-  '';
 
   home.pointerCursor = {
     enable = true;

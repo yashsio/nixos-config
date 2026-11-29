@@ -6,10 +6,10 @@
 
     settings = {
       main = {
-        font = "monospace:size=17";
-        font-bold = "monospace:weight=bold:size=17";
-        font-italic = "monospace:slant=italic:size=17";
-        font-bold-italic = "monospace:weight=bold:slant=italic:size=17";
+        font = "monospace:size=18";
+        font-bold = "monospace:weight=bold:size=18";
+        font-italic = "monospace:slant=italic:size=18";
+        font-bold-italic = "monospace:weight=bold:slant=italic:size=18";
 
         pad = "15x15 center";
       };

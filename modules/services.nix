@@ -27,5 +27,5 @@
   services.upower.enable = true;
   services.tumbler.enable = true;
 
-  services.getty.autologinUser = "yashs"; 
+  services.getty.autologinUser = "yashs";
 }  

@@ -16,5 +16,12 @@ return {
     vim.g.gruvbox_material_diagnostic_virtual_text = "colored"
     vim.g.gruvbox_material_float_style = "bright"
     vim.g.gruvbox_material_better_performance = 1
+
+    vim.cmd.colorscheme("gruvbox-material")
+
+    vim.keymap.set("n", "<leader>ut", function()
+      vim.g.gruvbox_material_foreground = vim.g.gruvbox_material_foreground == "material" and "original" or "material"
+      vim.cmd.colorscheme("gruvbox-material")
+    end, { desc = "toggle gruvbox material/original" })
   end,
 }

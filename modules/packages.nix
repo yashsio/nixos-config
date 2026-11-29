@@ -11,7 +11,6 @@
     river
     plutowm
     pluto-bar
-    sfm
   ];
 
   programs.nix-ld.enable = true;
@@ -32,6 +31,8 @@
     enable = true;
     xwayland.enable = true;
   };
+
+  programs.umbriel.enable = true;
 
   programs.thunar = {
     enable = true;

@@ -1,45 +1,27 @@
 #!/usr/bin/env bash
 
-if pidof -x $(basename "$0") -o %PPID >/dev/null; then
-  exit
-fi
+# Prevent multiple copies from opening at once.
+lock_file="${XDG_RUNTIME_DIR:-/tmp}/power-menu-${UID}.lock"
+exec 9>"$lock_file"
+flock -n 9 || exit 0
 
-main() {
-  sleep 0.001
-  clear
+choices=$'Lock\nShutdown\nReboot\nLogout\nHibernate\nSuspend'
+selected=$(printf '%s\n' "$choices" |
+  fuzzel --dmenu --prompt=' ➜  ' --lines=6) || exit 0
 
-  local list=(
-    "Lock"
-    "Shutdown"
-    "Reboot"
-    "Logout"
-    "Hibernate"
-    "Suspend"
-  )
-
-  local options=(
-    "--border=sharp"
-    "--border-label= Power Menu "
-    "--height=~100%"
-    "--highlight-line"
-    "--no-input"
-    "--pointer="
-    "--reverse"
-    "--color=bg+:#d4be98,fg+:#1d2021,bg:#1d2021,fg:#d4be98"
-  )
-
-  local selected
-  selected=$(printf "%s\n" "${list[@]}" | fzf "${options[@]}")
-
-  case $selected in
-  Lock) loginctl lock-session ;;
-  Shutdown) systemctl poweroff ;;
-  Reboot) systemctl reboot ;;
-  Logout) loginctl terminate-session "$XDG_SESSION_ID" ;;
-  Hibernate) systemctl hibernate ;;
-  Suspend) systemctl suspend ;;
-  *) exit 1 ;;
-  esac
-}
-
-main
+case "$selected" in
+Lock) swaylock ;;
+Shutdown) systemctl poweroff ;;
+Reboot) systemctl reboot ;;
+Logout)
+  if [[ -n ${XDG_SESSION_ID:-} ]]; then
+    loginctl terminate-session "$XDG_SESSION_ID"
+  else
+    printf 'XDG_SESSION_ID is not set; cannot determine which session to log out of.\n' >&2
+    exit 1
+  fi
+  ;;
+Hibernate) systemctl hibernate ;;
+Suspend) systemctl suspend ;;
+*) exit 0 ;;
+esac

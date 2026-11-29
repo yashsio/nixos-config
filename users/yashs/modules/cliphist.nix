@@ -3,7 +3,7 @@
 {
   services.cliphist = {
     enable = true;
-    allowImages = false;
+    allowImages = true;
     extraOptions = [ "-max-items" "500" ];
   };  
 } 

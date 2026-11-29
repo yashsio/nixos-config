@@ -1,58 +1,38 @@
 local term = "footclient"
 local file = "thunar"
 local web = "librewolf"
-local menu = "fuzzel"
-local bar = "waybar"
-local lock = "swaylock"
 
 local mod = "SUPER"
 local mod_a = mod .. " + ALT"
 local mod_c = mod .. " + CTRL"
 local mod_s = mod .. " + SHIFT"
 
-hl.bind(
-	mod .. " + C",
-	hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu -d $'\t' --with-nth 2 | cliphist decode | wl-copy")
-)
+hl.bind(mod .. " + C", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 
-hl.bind(
-	mod_a .. " + N",
-	hl.dsp.exec_cmd(
-		"nmcli radio wifi off && notify-send 'Wi-Fi Disabled' -i 'network-wireless-off' -h string:x-canonical-private-synchronous:network"
-	)
-)
-hl.bind(
-	mod_a .. " + B",
-	hl.dsp.exec_cmd(
-		"bluetoothctl power off && notify-send 'Bluetooth Off' -i 'network-bluetooth-inactive' -h string:x-canonical-private-synchronous:bluetooth"
-	)
-)
+hl.bind(mod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 
-hl.bind(mod .. " + W", hl.dsp.exec_cmd("wallpaper"))
-hl.bind(mod .. " + B", hl.dsp.exec_cmd(term .. " -e " .. "bluetooth-menu"))
-hl.bind(mod .. " + N", hl.dsp.exec_cmd(term .. " -e " .. "network-menu"))
-hl.bind(mod .. " + O", hl.dsp.exec_cmd(term .. " -e " .. "power-menu"))
+hl.bind(mod .. " + O", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
 
-hl.bind(
-	"CTRL" .. " + SHIFT + " .. "S",
-	hl.dsp.exec_cmd(
-		[[file="$HOME/Pictures/Screenshots/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"; grim -g "$(slurp)" "$file" && notify-send "Screenshot Captured" "$(basename "$file")"]]
-	)
-)
-hl.bind(
-	"PRINT",
-	hl.dsp.exec_cmd(
-		[[file="$HOME/Pictures/Screenshots/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"; grim "$file" && notify-send "Screenshot Captured" "$(basename "$file")"]]
-	)
-)
+hl.bind(mod .. " + W", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
 
-hl.bind(mod_s .. " + Backspace", hl.dsp.exec_cmd(lock))
-hl.bind(mod_c .. " + W", hl.dsp.exec_cmd("pkill " .. bar .. " || " .. bar))
+hl.bind(mod .. " + S", hl.dsp.exec_cmd("noctalia msg settings-toggle"))
+
+hl.bind("CTRL" .. " + SHIFT + " .. "S", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+
+hl.bind("PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+
+hl.bind(mod_s .. " + Backspace", hl.dsp.exec_cmd("noctalia msg session lock"))
+
+hl.bind(mod_c .. " + B", hl.dsp.exec_cmd("noctalia msg bar-togggle"))
 
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd(term))
-hl.bind(mod .. " + D", hl.dsp.exec_cmd(menu))
+
 hl.bind(mod .. " + F", hl.dsp.exec_cmd(web))
+
 hl.bind("ALT" .. " + F", hl.dsp.exec_cmd(web .. " --private-window "))
+
+hl.bind(mod .. " + L", hl.dsp.exec_cmd(web .. " -P " .. "Work"))
+
 hl.bind(mod .. " + E", hl.dsp.exec_cmd(file))
 
 local closeWindowBind = hl.bind(mod .. " + Q", hl.dsp.window.close())
@@ -99,15 +79,17 @@ for i = 1, 10 do
 	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
-hl.bind("F3", hl.dsp.exec_cmd("audio up"), { locked = true, repeating = true })
-hl.bind("F2", hl.dsp.exec_cmd("audio down"), { locked = true, repeating = true })
-hl.bind("F1", hl.dsp.exec_cmd("audio toggle"), { locked = true, repeating = true })
-hl.bind("F4", hl.dsp.exec_cmd("audio mic"), { locked = true, repeating = true })
-hl.bind("F8", hl.dsp.exec_cmd("backlight-control up"), { locked = true, repeating = true })
-hl.bind("F7", hl.dsp.exec_cmd("backlight-control down"), { locked = true, repeating = true })
+hl.bind("F3", hl.dsp.exec_cmd("noctalia msg volume-up"), { locked = true, repeating = true })
+hl.bind("F2", hl.dsp.exec_cmd("noctalia msg volume-down"), { locked = true, repeating = true })
+hl.bind("F1", hl.dsp.exec_cmd("noctalia msg volume-mute"), { locked = true, repeating = true })
+hl.bind("F4", hl.dsp.exec_cmd("noctalia msg mic-mute"), { locked = true, repeating = true })
+-- hl.bind("F4", hl.dsp.exec_cmd("noctalia msg mic-up"), { locked = true, repeating = true })
+-- hl.bind("F4", hl.dsp.exec_cmd("noctalia msg mic-down"), { locked = true, repeating = true })
+hl.bind("F8", hl.dsp.exec_cmd("noctalia msg brightness-up"), { locked = true, repeating = true })
+hl.bind("F7", hl.dsp.exec_cmd("noctalia msg brightness-down"), { locked = true, repeating = true })
 
 -- Requires playerctl
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("noctalia msg media next"), { locked = true })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("noctalia msg media pause"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("noctalia msg media play"), { locked = true })
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("noctalia msg media previous"), { locked = true })

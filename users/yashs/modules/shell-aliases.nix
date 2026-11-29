@@ -21,7 +21,11 @@ in
   jp = "jj git push";
   js = "jj st";
 
-  ff = "fastfetch"; 
+  ff = "fastfetch";
+
+  nv = "nvim";
+
+  iso = "sudo nixos-rebuild build-image --image-variant iso --flake ${nixConfigPath}";
 
   nrs = "sudo nixos-rebuild switch --flake ${nixConfigPath}";
   nrt = "sudo nixos-rebuild test --flake ${nixConfigPath}";

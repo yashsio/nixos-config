@@ -31,8 +31,9 @@
         border = "a9b665ff";
       };
       border = {
-        radius = 0;
+        radius = 99;
         width = 1;
+        selection-radius=99;
       };
     };
   };

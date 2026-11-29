@@ -4,6 +4,7 @@
 {
   wayland.windowManager.river = {
     enable = true;
+    package = null;
 
     extraConfig = ''
       # The user D-Bus session is shared across login sessions and TTYs.

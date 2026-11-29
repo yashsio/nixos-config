@@ -11,48 +11,46 @@
       indicator-thickness = 6;
       indicator-idle-visible = true;
 
-      dim-layer = 0.6;
-
-      inside-color = "1d2021d9";
-      ring-color = "689d6aff";
-      text-color = "ebdbb2ff";
-      line-color = "00000000";
+      inside-color = "1d2021";
+      ring-color = "689d6a";
+      text-color = "ebdbb2";
+      line-color = "000000";
 
       # Cleared field
-      inside-clear-color = "1d2021d9";
-      ring-clear-color = "a89984ff";
-      text-clear-color = "a89984ff";
-      line-clear-color = "00000000";
+      inside-clear-color = "1d2021";
+      ring-clear-color = "a89984";
+      text-clear-color = "a89984";
+      line-clear-color = "000000";
 
       # Verifying
-      inside-ver-color = "1d2021d9";
-      ring-ver-color = "d79921ff";
-      text-ver-color = "ebdbb2ff";
-      line-ver-color = "00000000";
+      inside-ver-color = "1d2021";
+      ring-ver-color = "d79921";
+      text-ver-color = "ebdbb2";
+      line-ver-color = "000000";
 
       # Wrong password
-      inside-wrong-color = "282828b3";
-      ring-wrong-color = "cc241dff";
-      text-wrong-color = "fbf1c7ff";
-      line-wrong-color = "00000000";
+      inside-wrong-color = "282828";
+      ring-wrong-color = "cc241d";
+      text-wrong-color = "fbf1c7";
+      line-wrong-color = "000000";
 
       # Caps Lock
-      inside-caps-lock-color = "1d2021d9";
-      ring-caps-lock-color = "d79921ff";
-      text-caps-lock-color = "d79921ff";
-      caps-lock-key-hl-color = "d79921ff";
-      caps-lock-bs-hl-color = "d79921ff";
+      inside-caps-lock-color = "1d2021";
+      ring-caps-lock-color = "d79921";
+      text-caps-lock-color = "d79921";
+      caps-lock-key-hl-color = "d79921";
+      caps-lock-bs-hl-color = "d79921";
 
-      key-hl-color = "a89984ff";
-      bs-hl-color = "cc241dff";
-      separator-color = "1d2021ff";
+      key-hl-color = "a89984";
+      bs-hl-color = "cc241d";
+      separator-color = "1d2021";
 
       font = "monospace";
-      font-size = 15;
+      font-size = 17;
 
-      layout-bg-color = "282828e6";
-      layout-border-color = "50494566";
-      layout-text-color = "d5c4a1c2";
+      layout-bg-color = "282828";
+      layout-border-color = "504945";
+      layout-text-color = "d5c4a1";
 
       ignore-empty-password = true;
       show-failed-attempts = true;

@@ -11,7 +11,7 @@
       monospace = [ "Iosevka Nerd Font" ];
       sansSerif = [ "Iosevka Nerd Font" ];
       serif     = [ "Iosevka Nerd Font" ];
-    };
+    }; 
   };     
 }
 

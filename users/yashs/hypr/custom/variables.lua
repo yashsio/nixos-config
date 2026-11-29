@@ -3,7 +3,7 @@ hl.config({
 	general = {
 		gaps_in = 5,
 		gaps_out = 10,
-		border_size = 1,
+		border_size = 2,
 		col = {
 			active_border = "rgb(7c6f64)",
 			inactive_border = "rgb(141617)",
