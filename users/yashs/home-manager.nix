@@ -6,12 +6,10 @@
   imports =
   [
     ./modules/bash.nix
-    ./modules/cliphist.nix
     ./modules/direnv.nix
     ./modules/fastfetch.nix
     ./modules/fish.nix
     ./modules/foot.nix
-    ./modules/fuzzel.nix
     ./modules/git.nix
     ./modules/gpg.nix
     ./modules/gtk.nix
@@ -20,7 +18,6 @@
     ./modules/neovim.nix
     ./modules/nnn.nix
     ./modules/qt.nix
-    ./modules/river.nix
     ./modules/starship.nix
     ./modules/tmux.nix
     ./modules/xdg.nix
@@ -33,8 +30,6 @@
     ./modules/noctalia.nix
     ./modules/obs-studio.nix
     ./modules/obsidian.nix
-    ./modules/swaylock.nix
-    ./modules/wlsunset.nix
     ./modules/zathura.nix
   ] ++ lib.optionals (currentSystemName == "vm-x64-kvm") [
   ];
@@ -77,22 +72,13 @@
     wl-clipboard
     qt6.qtwayland
     curl
-    swaybg
-    waybar
-    wttrbar
   ] ++ (lib.optionals (currentSystemName == "vm-x64-kvm") [
     opencode
   ]) ++ (lib.optionals (currentSystemName == "tuf-laptop-amd") [
     gimp
     podman-compose
     cmatrix
-    pavucontrol
-    playerctl
-    brightnessctl
-    libnotify
-    grim 
-    slurp
-    htop
+    btop
     imagemagick
   ]);
 
@@ -111,10 +97,10 @@
     NNN_FIFO = "/tmp/nnn.fifo";
   };
 
-  home.file.".local/bin/" = {
-    source = ./scripts;
-    recursive = true;
-  }; 
+  # home.file.".local/bin/" = {
+  #   source = ./scripts;
+  #   recursive = true;
+  # }; 
 
   home.pointerCursor = {
     enable = true;

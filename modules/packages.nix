@@ -8,9 +8,6 @@
   environment.systemPackages = with pkgs; [
     usbutils
     pciutils
-    river
-    plutowm
-    pluto-bar
   ];
 
   programs.nix-ld.enable = true;

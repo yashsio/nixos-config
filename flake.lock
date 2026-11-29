@@ -41,26 +41,6 @@
         "type": "github"
       }
     },
-    "luciole": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795917384,
-        "narHash": "sha256-0rbf5hWjTVpObU302XRgiM7l0lLrCpkAvdwKZw4Hpp4=",
-        "owner": "noctalia-dev",
-        "repo": "luciole",
-        "rev": "2a4e92045a3ddabd32568b1b792279e036a9080f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "luciole",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795866654,
@@ -98,40 +78,11 @@
         "type": "github"
       }
     },
-    "pluto-bar": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795777926,
-        "narHash": "sha256-rnnMlLKzZEbMO/rYQQcG3DJwkcVEFLV1JqmpfYqaBNo=",
-        "path": "/home/yashs/pluto-bar",
-        "type": "path"
-      },
-      "original": {
-        "path": "/home/yashs/pluto-bar",
-        "type": "path"
-      }
-    },
-    "plutowm": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794560057,
-        "narHash": "sha256-7qmRUum3qVSQkwFSQ6ZM0IyXQdyNuxLcoAl+PHyFQ/s=",
-        "path": "/home/yashs/pluto",
-        "type": "path"
-      },
-      "original": {
-        "path": "/home/yashs/pluto",
-        "type": "path"
-      }
-    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "luciole": "luciole",
         "nixpkgs": "nixpkgs",
-        "nur": "nur",
-        "pluto-bar": "pluto-bar",
-        "plutowm": "plutowm"
+        "nur": "nur"
       }
     }
   },
