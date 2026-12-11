@@ -25,6 +25,8 @@ in
 
   nv = "nvim";
 
+  um = "umbriel";
+
   iso = "sudo nixos-rebuild build-image --image-variant iso --flake ${nixConfigPath}";
 
   nrs = "sudo nixos-rebuild switch --flake ${nixConfigPath}";

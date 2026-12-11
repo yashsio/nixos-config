@@ -20,7 +20,7 @@
       };
 
       colors-dark = {
-        alpha = "0.9";
+        alpha = "1.0";
         foreground = "d4be98";
         background = "1d2021";
 

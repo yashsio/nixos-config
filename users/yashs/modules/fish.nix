@@ -13,11 +13,6 @@
         body = '' 
         '';
       };
-      hl = {
-        body = ''
-          start-hyprland $argv
-        '';
-      }; 
     }; 
   };  
 }

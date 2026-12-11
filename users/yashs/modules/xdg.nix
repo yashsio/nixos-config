@@ -21,7 +21,6 @@
   }; 
 
   xdg.configFile = {
-    "hypr".source = ../hypr;
     "nvim".source = ../nvim;
   };
 } 

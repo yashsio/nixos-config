@@ -15,11 +15,13 @@
     ./modules/gtk.nix
     ./modules/jujutsu.nix
     ./modules/librewolf.nix
+    ./modules/luciole.nix
     ./modules/neovim.nix
     ./modules/nnn.nix
     ./modules/qt.nix
     ./modules/starship.nix
     ./modules/tmux.nix
+    ./modules/umbriel.nix
     ./modules/xdg.nix
   ] ++ lib.optionals (currentSystemName == "tuf-laptop-amd") [
     ./modules/keepassxc.nix
@@ -76,10 +78,12 @@
     opencode
   ]) ++ (lib.optionals (currentSystemName == "tuf-laptop-amd") [
     gimp
+    inkscape
     podman-compose
     cmatrix
     btop
     imagemagick
+    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
   ]);
 
 

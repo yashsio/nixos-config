@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ inputs, pkgs, ... }: {
 
   nixpkgs.config.allowUnfree = true;
 
@@ -24,22 +24,17 @@
     enableSSHSupport = true;
   };
 
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-
-  programs.umbriel.enable = true;
-
-  programs.thunar = {
-    enable = true;
-    plugins = with pkgs; [ thunar-volman ];
-  };
-
-  programs.xfconf.enable = true;
-
   xdg.portal = {
-    enable = true; 
+    enable = true;
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.xdg-desktop-portal-gtk
+    ];
+
+    config.common = {
+      default = [ "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+    };
   };
 
   programs.xwayland.enable = true;  
