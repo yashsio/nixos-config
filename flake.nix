@@ -13,6 +13,9 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
   outputs = { nixpkgs, ... }@inputs: let
