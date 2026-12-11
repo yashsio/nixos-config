@@ -6,8 +6,8 @@ let
 
   workspaceKeys = name: ws:
     [
-      { name = "Mod+${name}"; value = "workspace-switch ${toString ws}"; }
-      { name = "Mod+Shift+${name}"; value = "window-move-to-workspace ${toString ws}"; }
+      { name = "Mod+${name}"; value = "workspace-switch --index ${toString ws}"; }
+      { name = "Mod+Shift+${name}"; value = "window-move-to-workspace --index ${toString ws}"; }
     ];
   workspaceBinds = builtins.listToAttrs (
     lib.concatMap (ws: workspaceKeys (if ws == 10 then "0" else toString ws) ws) (lib.range 1 10)
@@ -23,6 +23,7 @@ in
 
       general = {
         mod_key = "Super";
+        show_cheatsheet = false;
         focus_on_activate = true;
         xwayland = true;
         xwayland_native_resolution = true;
@@ -52,6 +53,7 @@ in
         mode = "master";
         gap = 5;
         master = {
+          position = "left";
           default_width_fraction = 0.55;
           new_on_top = false;
           new_becomes_master = false;
@@ -98,6 +100,7 @@ in
         position = [ 0 0 ];
         scale = 1.0;
         workspace_axis = "horizontal";
+        workspaces = 10;
       };
 
       animation = {
@@ -127,17 +130,18 @@ in
         "Mod+F" = spawn "librewolf";
         "Alt+F" = spawn "librewolf --private-window";
         "Mod+L" = spawn "librewolf -P Work";
-        "Mod+E" = spawn "thunar";
-    
+        "Mod+E" = spawn "luciole";
+        "Ctrl+Shift+L" = "workspace-set-layout toggle";
+
         "Mod+Q" = "window-close";
         "Alt+Return" = "window-toggle-fullscreen";
         "Mod+V" = "window-toggle-floating";
-        "Mod+P" = "window-toggle-pinned";
         "Mod+H" = "column-focus-first";
         "Mod+M" = "window-swap-left";
         "Mod+Shift+Right" = "window-modify-primary-extent +0.05";
         "Mod+Shift+Left" = "window-modify-primary-extent -0.05";
-        "Mod+A" = "window-focus-next";
+        "Mod+N" = "window-focus-next";
+        "Mod+P" = "window-focus-previous";
         "Mod+Left" = "window-focus-left";
         "Mod+Right" = "window-focus-right";
         "Mod+Up" = "window-focus-up";
@@ -149,6 +153,7 @@ in
         "F2" = media "volume-down";
         "F3" = media "volume-up";
         "F4" = media "mic-mute";
+        "F5" = media "power-cycle";
         "F7" = media "brightness-down";
         "F8" = media "brightness-up";
         "XF86AudioPrev" = media "media previous";
