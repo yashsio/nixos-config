@@ -7,4 +7,11 @@
     extraGroups = [ "networkmanager" "wheel" "video" "render" "libvirtd" ];
     shell = pkgs.fish; 
   };
+
+  # users.users.weak-user = {
+  #   isNormalUser = true;
+  #   home = "/home/weak-user";
+  #   extraGroups = [ "kvm" ];
+  #   shell = pkgs.fish;
+  # };
 }

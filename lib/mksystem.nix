@@ -33,6 +33,10 @@ in nixpkgs.lib.nixosSystem {
         inputs = inputs;
         currentSystemName = name;
       };
+      # home-manager.users.agent = import ../users/weak-user/home-manager.nix {
+      #   inherit inputs;
+      #   currentSystemName = name;
+      # };
     }
  
     {
