@@ -24,7 +24,7 @@
             type = "luks";
             name = "cryptroot";
             settings.allowDiscards = true;
-            extraArgs = [ "--sector-size 4096" ];
+            extraFormatArgs = [ "--sector-size 4096" ];
             content = {
               type = "filesystem";
               format = "ext4";
