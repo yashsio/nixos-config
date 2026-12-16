@@ -12,7 +12,7 @@ done
 }
 
 if [[ "$HOST" == "vm-x64-kvm" ]]; then
-  export NIX_CONFIG=$'experimental-features = nix-command flakes\nmax-jobs = 1\ncores = 1'
+  export NIX_CONFIG=$'experimental-features = nix-command flakes\nmax-jobs = 1\ncores = 3'
 else
   export NIX_CONFIG='experimental-features = nix-command flakes'
 fi
