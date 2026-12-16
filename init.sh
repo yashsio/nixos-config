@@ -3,8 +3,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-export NIX_CONFIG="experimental-features = nix-command flakes"
-
 echo "Available hosts:"
 select HOST in tuf-laptop-amd vm-x64-kvm; do
   [[ -n $HOST ]] && break
@@ -13,23 +11,22 @@ done
   echo "No host selected"; exit 1
 }
 
-# DEVICE=$(sed -n 's/.*device *= *"\([^"]*\)".*/\1/p' machines/disko-config.nix | head -n1)
-# echo
-# echo "Host:    ${HOST}"
-# echo "Disk:    ${DEVICE:-unknown — check machines/disko-config.nix!}"
-# echo
-# echo ">>> WARNING: this WIPES ALL DATA on ${DEVICE:-the target disk}."
-# read -rp "Type the disk device to continue: " answer
-# [ "$answer" = "$DEVICE" ] || {
-#   echo "Aborted."; exit 1
-# }
+if [[ "$HOST" == "vm-x64-kvm" ]]; then
+  export NIX_CONFIG=$'experimental-features = nix-command flakes\nmax-jobs = 1\ncores = 1'
+else
+  export NIX_CONFIG='experimental-features = nix-command flakes'
+fi
 
-sudo -E nix run github:nix-community/disko/latest -- \
+echo "Host:    ${HOST}"
+echo ">>> WARNING: this WIPES ALL DATA on the target disk."
+
+sudo -H env NIX_CONFIG="$NIX_CONFIG" nix run github:nix-community/disko/latest -- \
   --mode destroy,format,mount --yes-wipe-all-disks --flake ".#${HOST}"
 
-sudo -E nixos-install --no-root-password --flake ".#${HOST}"
+sudo -H env NIX_CONFIG="$NIX_CONFIG" \
+  nixos-install --no-root-password --flake ".#${HOST}"
 
-sudo nixos-enter --root /mnt -c 'passwd yashs'
-sudo nixos-enter --root /mnt -c 'passwd root'
+sudo -H nixos-enter --root /mnt -c 'passwd yashs'
+sudo -H nixos-enter --root /mnt -c 'passwd root'
 
 echo "Install complete. Reboot when ready."
