@@ -29,4 +29,7 @@ sudo -E nix run github:nix-community/disko/latest -- \
 
 sudo -E nixos-install --no-root-password --flake ".#${HOST}"
 
+sudo nixos-enter --root /mnt -c 'passwd yashs'
+sudo nixos-enter --root /mnt -c 'passwd root'
+
 echo "Install complete. Reboot when ready."
