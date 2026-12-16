@@ -11,6 +11,7 @@ let
   # The config files for this system.
   machineConfig = ../machines/${name}.nix;
   userHMConfig = ../users/${user}/home-manager.nix;
+  diskoConfig = ../modules/disko-config.nix;
 
 in nixpkgs.lib.nixosSystem {
   inherit system;
@@ -21,6 +22,9 @@ in nixpkgs.lib.nixosSystem {
 
     # Allow unfree packages.
     { nixpkgs.config.allowUnfree = true; }
+
+    inputs.disko.nixosModules.disko
+    diskoConfig
 
     machineConfig
     inputs.home-manager.nixosModules.home-manager {

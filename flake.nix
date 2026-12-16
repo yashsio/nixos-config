@@ -14,8 +14,20 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    luciole.url = "github:noctalia-dev/luciole/cachix";
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { nixpkgs, ... }@inputs: let
