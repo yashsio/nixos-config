@@ -5,7 +5,10 @@ cd "$(dirname "$0")"
 
 echo "Available hosts:"
 select HOST in tuf-laptop-amd vm-x64-kvm; do
-  [[ -n $HOST ]] && break
+  if [[ -n $HOST ]]; then
+    break
+  fi
+  echo "Invalid choice, try again." >&2
 done
 [[ -n $HOST ]] || {
   echo "No host selected"; exit 1
@@ -26,7 +29,24 @@ sudo -H env NIX_CONFIG="$NIX_CONFIG" nix run github:nix-community/disko/latest -
 sudo -H env NIX_CONFIG="$NIX_CONFIG" \
   nixos-install --no-root-password --flake ".#${HOST}"
 
-sudo -H nixos-enter --root /mnt -c 'passwd yashs'
-sudo -H nixos-enter --root /mnt -c 'passwd root'
+sudo -H nixos-enter --root /mnt -c 'id yashs' >/dev/null 2>&1 || {
+  echo "User 'yashs' not present in target config" >&2
+  exit 1
+}
+
+set_passwd() {
+  local user=$1
+  while true; do
+    if sudo -H nixos-enter --root /mnt -c "passwd $user"; then
+      echo "Password set for '$user'."
+      return 0
+    fi
+    echo ">>> Password attempt for '$user' failed (mismatch or rejected)." >&2
+    echo "    Press Ctrl-C to abort, or try again." >&2
+  done
+}
+
+set_passwd yashs
+set_passwd root
 
 echo "Install complete. Reboot when ready."
