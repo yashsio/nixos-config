@@ -13,8 +13,6 @@
 
   boot.initrd.kernelModules = [ "amdgpu" ];
 
-  boot.initrd.systemd.enable = true;
-
   boot.kernelModules = [ "kvm" "kvm_amd" ];
 
   networking.hostName = "tuf-laptop-amd";
