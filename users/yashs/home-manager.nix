@@ -18,6 +18,7 @@
     ./modules/luciole.nix
     ./modules/neovim.nix
     ./modules/nnn.nix
+    ./modules/noctalia.nix
     ./modules/qt.nix
     ./modules/starship.nix
     ./modules/tmux.nix
@@ -27,9 +28,7 @@
     ./modules/keepassxc.nix
     ./modules/kitty.nix
     ./modules/libreoffice.nix
-    ./modules/mako.nix
     ./modules/mpv.nix
-    ./modules/noctalia.nix
     ./modules/obs-studio.nix
     ./modules/obsidian.nix
     ./modules/zathura.nix
@@ -74,6 +73,8 @@
     wl-clipboard
     qt6.qtwayland
     curl
+
+    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
   ] ++ (lib.optionals (currentSystemName == "vm-x64-kvm") [
     opencode
   ]) ++ (lib.optionals (currentSystemName == "tuf-laptop-amd") [
@@ -83,7 +84,6 @@
     cmatrix
     btop
     imagemagick
-    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
   ]);
 
 
