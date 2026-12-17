@@ -21,7 +21,7 @@
   }; 
 
   xdg.configFile = {
-    "nvim".source = ../nvim;
+    "nvim".source = ../../users/yashs/nvim;
   };
 } 
 

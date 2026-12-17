@@ -6,7 +6,7 @@
     ../../modules/system/nixos/audio.nix
     ../../modules/system/nixos/graphics.nix
     #../../modules/system/nixos/kubernetes.nix
-    ../../modules/system/nixos/services-nixos.nix
+    ../../modules/system/nixos/services.nix
     ../../modules/system/nixos/bluetooth.nix
     ../../modules/system/nixos/virtualization.nix
     ../../modules/system/shared/default.nix

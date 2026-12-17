@@ -8,10 +8,10 @@
     shell = pkgs.fish; 
   };
 
-  # users.users.weak-user = {
-  #   isNormalUser = true;
-  #   home = "/home/weak-user";
-  #   extraGroups = [ "kvm" ];
-  #   shell = pkgs.fish;
-  # };
+  users.users.agent = {
+    isNormalUser = true;
+    home = "/home/agent";
+    extraGroups = [ "kvm" ];
+    shell = pkgs.fish;
+  };
 }
