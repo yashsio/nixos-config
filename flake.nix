@@ -21,12 +21,10 @@
 
     luciole = {
       url = "github:noctalia-dev/luciole/cachix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     umbriel = {
       url = "github:noctalia-dev/umbriel/cachix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
