@@ -5,33 +5,33 @@
 {
   imports =
   [
-    ./modules/bash.nix
-    ./modules/direnv.nix
-    ./modules/fastfetch.nix
-    ./modules/fish.nix
-    ./modules/foot.nix
-    ./modules/git.nix
-    ./modules/gpg.nix
-    ./modules/gtk.nix
-    ./modules/jujutsu.nix
-    ./modules/librewolf.nix
-    ./modules/luciole.nix
-    ./modules/neovim.nix
-    ./modules/nnn.nix
-    ./modules/noctalia.nix
-    ./modules/qt.nix
-    ./modules/starship.nix
-    ./modules/tmux.nix
-    ./modules/umbriel.nix
-    ./modules/xdg.nix
+    ../../modules/home/bash.nix
+    ../../modules/home/direnv.nix
+    ../../modules/home/fastfetch.nix
+    ../../modules/home/fish.nix
+    ../../modules/home/foot.nix
+    ../../modules/home/git.nix
+    ../../modules/home/gpg.nix
+    ../../modules/home/gtk.nix
+    ../../modules/home/jujutsu.nix
+    ../../modules/home/librewolf.nix
+    ../../modules/home/luciole.nix
+    ../../modules/home/neovim.nix
+    ../../modules/home/nnn.nix
+    ../../modules/home/noctalia.nix
+    ../../modules/home/qt.nix
+    ../../modules/home/starship.nix
+    ../../modules/home/tmux.nix
+    ../../modules/home/umbriel.nix
+    ../../modules/home/xdg.nix
   ] ++ lib.optionals (currentSystemName == "tuf-laptop-amd") [
-    ./modules/keepassxc.nix
-    ./modules/kitty.nix
-    ./modules/libreoffice.nix
-    ./modules/mpv.nix
-    ./modules/obs-studio.nix
-    ./modules/obsidian.nix
-    ./modules/zathura.nix
+    ../../modules/home/keepassxc.nix
+    ../../modules/home/kitty.nix
+    ../../modules/home/libreoffice.nix
+    ../../modules/home/mpv.nix
+    ../../modules/home/obs-studio.nix
+    ../../modules/home/obsidian.nix
+    ../../modules/home/zathura.nix
   ] ++ lib.optionals (currentSystemName == "vm-x64-kvm") [
   ];
 

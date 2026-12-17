@@ -1,8 +1,9 @@
 # NixOS VM configuration.
 { config, pkgs, lib, modulesPath, ... }: {
   imports = [
-    ./hardware/vm.nix
-    ./vm-shared.nix
+    ./hardware-configuration.nix
+    ./disko.nix
+    ../../modules/system/shared/default.nix
   ];
 
   services.qemuGuest.enable = true;

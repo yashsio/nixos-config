@@ -9,9 +9,9 @@ name:
 
 let
   # The config files for this system.
-  machineConfig = ../machines/${name}.nix;
-  userHMConfig = ../users/${user}/home-manager.nix;
-  diskoConfig = ../modules/disko-config.nix;
+  machineConfig = ../machines/${name}/default.nix;
+  userHMConfig = ../users/${user}/home.nix;
+  diskoConfig = ../machines/${name}/disko.nix;
 
 in nixpkgs.lib.nixosSystem {
   inherit system;
@@ -37,10 +37,10 @@ in nixpkgs.lib.nixosSystem {
         inputs = inputs;
         currentSystemName = name;
       };
-      # home-manager.users.agent = import ../users/weak-user/home-manager.nix {
-      #   inherit inputs;
-      #   currentSystemName = name;
-      # };
+      home-manager.users.agent = import ../users/agent/home.nix {
+        inherit inputs;
+        currentSystemName = name;
+      };
     }
  
     {

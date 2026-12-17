@@ -1,8 +1,8 @@
-{ currentSystemName, ... }:
+{ ... }:
 {
   disko.devices.disk.main = {
     type = "disk";
-    device = if currentSystemName == "tuf-laptop-amd" then "/dev/nvme0n1" else "/dev/vda";
+    device = "/dev/vda";
 
     content = {
       type = "gpt";
@@ -20,17 +20,7 @@
 
         root = {
           size = "100%";
-          content = if currentSystemName == "tuf-laptop-amd" then {
-            type = "luks";
-            name = "cryptroot";
-            settings.allowDiscards = true;
-            extraFormatArgs = [ "--sector-size 4096" ];
-            content = {
-              type = "filesystem";
-              format = "ext4";
-              mountpoint = "/";
-            };
-          } else {
+          content = {
             type = "filesystem";
             format = "ext4";
             mountpoint = "/";
